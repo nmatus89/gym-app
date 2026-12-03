@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>NÉSTOR ◆ NOV 2026</title>
+<title>NÉSTOR ◆ FUERZA</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#03080f">
 <script src="vendor/tailwind.js"></script>
@@ -105,11 +105,34 @@ hr{border:none;border-top:1px solid var(--border);margin:12px 0;}
 .act-block.mg{border-color:rgba(34,197,94,.3);background:rgba(34,197,94,.04);}
 .act-block.at{border-color:rgba(167,139,250,.3);background:rgba(167,139,250,.04);}
 .blk-hdr{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:11px;letter-spacing:1.5px;padding:8px 0 5px;margin-top:6px;}
+
+/* Estética v2 */
+:root{--bg:#070b12;--s1:#0f1622;--s2:#162032;--border:#233047;--muted:#8492aa;}
+html,body{background:radial-gradient(120% 50% at 50% 0%,rgba(255,106,53,.10),transparent 70%) fixed,var(--bg);}
+.top-bar{background:rgba(7,11,18,.9);padding:10px 15px;gap:10px;}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;}
+.brand-logo{width:36px;height:36px;border-radius:10px;flex-shrink:0;box-shadow:0 4px 14px rgba(255,90,70,.35);}
+.phase-badge{white-space:nowrap;font-size:11px;padding:5px 11px;}
+.card,.mcard{background:linear-gradient(180deg,#131c2b,var(--s1));border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.28);}
+.card2,.excard,.act-block{border-radius:14px;}
+.btn{border-radius:13px;}
+.btn-sm{border-radius:9px;}
+.btn-neon{box-shadow:0 8px 22px rgba(255,90,70,.28);}
+input,textarea{border-radius:11px;}
+.dpill{border-width:1px;border-radius:14px;}
+.sec{margin-top:6px;color:#a5b1c6;}
+#bnav{background:rgba(15,22,34,.94);backdrop-filter:blur(16px);}
+.nb{gap:3px;color:var(--muted);}
+.nb .ni{width:44px;height:26px;border-radius:13px;display:flex;align-items:center;justify-content:center;filter:none;transition:background .2s,color .2s;}
+.nb .ni svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.nb .nl{font-size:10px;}
+.nb.active{color:var(--orange);}
+.nb.active .ni{background:rgba(255,107,53,.16);}
 </style>
 </head>
 <body>
 <div class="top-bar">
-  <div><div class="top-title">NÉSTOR ◆ NOVIEMBRE 2026</div><div class="top-sub" id="topDate"></div></div>
+  <div class="brand"><svg class="brand-logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="512" y2="512"><stop offset="0" stop-color="#ff8a33"/><stop offset="1" stop-color="#ff3d6e"/></linearGradient></defs><rect width="512" height="512" fill="url(#lg)"/><path d="M188 250C136 140 180 108 256 108C332 108 376 140 324 250" fill="none" stroke="#0a0e16" stroke-width="42" stroke-linecap="round"/><path d="M188 394A116 116 0 1 1 324 394Z" fill="#0a0e16"/><path d="M278 220 L204 314 L248 314 L230 380 L310 280 L262 280Z" fill="url(#lg)"/></svg><div><div class="top-title">NÉSTOR ◆ FUERZA</div><div class="top-sub" id="topDate"></div></div></div>
   <div class="phase-badge" id="phaseBadge">FASE 1</div>
 </div>
 <div id="rtimer">
@@ -225,10 +248,10 @@ hr{border:none;border-top:1px solid var(--border);margin:12px 0;}
 </div>
 
 <nav id="bnav">
-  <div class="nb active" id="nb-dashboard" onclick="goTo('dashboard')"><span class="ni">📊</span><span class="nl">ESTADO</span></div>
-  <div class="nb" id="nb-rutina" onclick="goTo('rutina')"><span class="ni">📋</span><span class="nl">RUTINA</span></div>
-  <div class="nb" id="nb-tracker" onclick="goTo('tracker')"><span class="ni">⚡</span><span class="nl">TRACKER</span></div>
-  <div class="nb" id="nb-nutricion" onclick="goTo('nutricion')"><span class="ni">🥗</span><span class="nl">NUTRICIÓN</span></div>
+  <div class="nb active" id="nb-dashboard" onclick="goTo('dashboard')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M12 20V4M20 20v-6"/></svg></span><span class="nl">ESTADO</span></div>
+  <div class="nb" id="nb-rutina" onclick="goTo('rutina')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="nl">RUTINA</span></div>
+  <div class="nb" id="nb-tracker" onclick="goTo('tracker')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6M6.5 6v12M17.5 6v12M21 9v6M6.5 12h11"/></svg></span><span class="nl">TRACKER</span></div>
+  <div class="nb" id="nb-nutricion" onclick="goTo('nutricion')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7a2 2 0 0 0 2 2v9M11 3v7a2 2 0 0 1-2 2M9 3v5M17 21V3c-2.5 1.5-3.5 4-3.5 8H17"/></svg></span><span class="nl">NUTRICIÓN</span></div>
 </nav>
 <div id="toast"><div class="toast-inner" id="toastMsg"></div></div>
 

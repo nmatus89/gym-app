@@ -1,4 +1,4 @@
-const CACHE = 'nestor-oct26-v27';
+const CACHE = 'nestor-oct26-v28';
 const ARCHIVOS = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png','./vendor/tailwind.js', './vendor/fonts.css'];
 
 self.addEventListener('install', e => {
