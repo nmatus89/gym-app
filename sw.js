@@ -1,13 +1,8 @@
-const CACHE = 'nestor-oct26-v36';
-const ARCHIVOS = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png','./vendor/tailwind.js', './vendor/fonts.css'];
+const CACHE = 'nestor-oct26-v37';
+const ARCHIVOS = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(
-    fetch('./vendor/fonts.css').then(r => r.text()).then(css => {
-      const fuentes = [...css.matchAll(/url\(([^)]+\.woff2)\)/g)].map(m => './vendor/' + m[1]);
-      return caches.open(CACHE).then(c => c.addAll(ARCHIVOS.concat(fuentes)));
-    }).then(() => self.skipWaiting())
-  );
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
